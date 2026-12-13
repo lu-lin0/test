@@ -55,7 +55,7 @@ const MIN_HAND_FRAMES = 8;     // 有手的畫面少於此數不推論
 const TARGET_FPS = 20;
 const FRAME_INTERVAL = 1000 / TARGET_FPS;
 const FEATURE_DIM = 198;
-const MODEL_DIM = FEATURE_DIM * 2; 
+const MODEL_DIM = FEATURE_DIM * 2; // 特徵 198 + 有效性遮罩 198 = 396
 
 const END_AFTER_LOST = 10;     // 連續幾幀沒有手（約 0.5 秒），視為動作結束
 const MAX_FRAMES = 100;        // 手一直舉著時，最長約 5 秒就先辨識

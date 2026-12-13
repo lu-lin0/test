@@ -76,7 +76,7 @@ const MIN_HAND_FRAMES = 8;     // 有手的畫面少於此數不推論
 const TARGET_FPS = 20;
 const FRAME_INTERVAL = 1000 / TARGET_FPS;
 const FEATURE_DIM = 198;
-const MODEL_DIM = FEATURE_DIM * 2;
+const MODEL_DIM = FEATURE_DIM * 2; // 特徵 198 + 有效性遮罩 198 = 396
 
 const $ = (id) => document.getElementById(id);
 const videoElement = $('input_video');
@@ -173,7 +173,7 @@ function predict() {
     return Array.from((Array.isArray(output) ? output[0] : output).dataSync());
   });
 
-  // 若模型輸出不是機率（沒有 softmax 層）
+  // 若模型輸出不是機率（沒有 softmax 層
   const sum = probs.reduce((a, b) => a + b, 0);
   if (probs.some((p) => p < 0) || Math.abs(sum - 1) > 0.01) {
     const max = Math.max(...probs);
